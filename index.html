@@ -4,72 +4,101 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Feliz Aniversário, Anna Clara! 🎂</title>
+  <link rel="shortcut icon" href="img3.jpg" type="image/x-icon">
   <style>
-    :root{
-      --bg:#FFF8F0;
-      --accent:#FF7A18; /* laranja */
-      --gold:#E6B85A; /* dourado */
-      --warm:#FFD27A; /* amarelo */
-      --text:#2B2B2B;
-      --card:#FFFFFF;
-      --round:16px;
-      --shadow:0 10px 30px rgba(0,0,0,0.08);
-      font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+    :root {
+      --bg: #f0f6ff;
+      --accent: #4a90e2;
+      --gold: #6fb1fc;
+      --warm: #bcdfff;
+      --text: #1c1c1c;
+      --card: #ffffff;
+      --round: 16px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     }
-    *{box-sizing:border-box}
-    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#FFF3E6);color:var(--text)}
-    .wrap{max-width:1100px;margin:18px auto;padding:18px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:linear-gradient(180deg,var(--bg),#e7f1ff);color:var(--text)}
+    .wrap{max-width:1100px;margin:auto;padding:18px;display:flex;flex-direction:column;min-height:100vh}
 
-    header{display:flex;align-items:center;gap:14px}
+    header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
     .badge{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:30px;box-shadow:var(--shadow)}
     h1{margin:0;font-size:28px}
-    .lead{margin:6px 0 0;color:#6b5560}
+    .lead{margin:6px 0 0;color:#555}
 
-    /* hero */
-    .hero{margin-top:18px;background:linear-gradient(90deg,#fff, #FFF8ED);padding:14px;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .hero{margin-top:18px;background:linear-gradient(90deg,#fff,#f5faff);padding:14px;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
     .hero-left{display:flex;flex-direction:column;gap:8px}
-    .title-anim{font-size:22px;font-weight:900;letter-spacing:0.6px}
-    .subtitle{color:#6b5560}
-    .balloon{display:inline-block;margin-right:8px}
+    .title-anim{font-size:22px;font-weight:900}
+    .subtitle{color:#555}
 
-    /* layout */
-    .grid{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:16px}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;flex-grow:1}
     .card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
 
-    /* games area */
-    .games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .game-tile{padding:12px;border-radius:10px;background:linear-gradient(180deg,#FFFDF7,#FFF8F0);cursor:pointer;border:1px solid rgba(0,0,0,0.04);transition:transform .12s}
+    .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .game-tile{padding:12px;border-radius:10px;background:linear-gradient(180deg,#f8fbff,#edf6ff);cursor:pointer;border:1px solid rgba(0,0,0,0.05);transition:transform .15s}
     .game-tile:hover{transform:translateY(-6px)}
 
-    /* gallery */
-    .gallery{display:flex;gap:8px;flex-wrap:wrap}
-    .gallery img{width:100%;max-width:160px;border-radius:10px;object-fit:cover;border:4px solid rgba(230,184,90,0.12)}
-    .moments-title{display:flex;align-items:center;gap:10px}
+    .gallery{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .gallery img{width:100%;max-width:160px;border-radius:10px;object-fit:cover;border:3px solid rgba(111,177,252,0.25)}
 
-    /* confetti + floating hearts */
     canvas.confetti{position:fixed;left:0;top:0;pointer-events:none;width:100%;height:100%;z-index:99}
-    .heart{position:fixed;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-
-    /* responsive */
-    @media(max-width:980px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}}
-
-    /* small helpers */
-    .center{display:flex;align-items:center;justify-content:center}
     .btn{background:linear-gradient(90deg,var(--accent),var(--gold));border:0;color:white;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
-    .muted{color:#6b5560;font-size:13px}
+    .btn:hover{opacity:.95}
 
-    /* present box style */
-    .present{width:120px;height:120px;border-radius:12px;background:linear-gradient(180deg,#FFE9C2,#FFD27A);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;cursor:pointer}
+    .present{width:120px;height:120px;border-radius:12px;background:linear-gradient(180deg,#d3e8ff,#a7cfff);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;cursor:pointer;box-shadow:var(--shadow)}
 
-    /* floating balloon animation */
-    @keyframes floatUp {0%{transform:translateY(0)}100%{transform:translateY(-200px);opacity:0}}
-    .balloon-fly{animation:floatUp 4s linear forwards}
-
-    /* message modal */
-    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg,#fff,#FFF8EF);padding:20px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,0.25);z-index:120;max-width:720px;width:92%;display:none}
+    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg,#fff,#f3faff);padding:20px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,0.25);z-index:120;max-width:720px;width:92%;display:none}
     .modal.show{display:block}
     .close-x{position:absolute;right:12px;top:10px;cursor:pointer;font-weight:800}
 
+    footer{text-align:center;margin-top:auto;color:#555;font-size:14px;background:linear-gradient(180deg,#f5faff,#e8f2ff);padding:12px 8px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.05);width:100%}
+
+    /* Balloon styles */
+    .balloon {
+      position: absolute;
+      width: 56px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      font-size:22px;
+      color:white;
+      cursor:pointer;
+      user-select:none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 16px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 2px;
+    }
+
+    /* ====== RESPONSIVIDADE ====== */
+    @media (max-width: 768px) {
+      h1 { font-size: 22px; }
+      .title-anim { font-size: 18px; }
+      .hero { flex-direction: column; align-items: flex-start; }
+      .gallery img { max-width: 100px; }
+      .btn { width: 100%; margin-top: 6px; }
+      .game-tile strong { font-size: 14px; }
+      .game-tile .muted { font-size: 12px; }
+      footer { font-size: 13px; padding: 14px 6px; margin-top: 24px; }
+    }
+    @media (max-width: 480px) {
+      .badge { width: 60px; height: 60px; font-size: 24px; }
+      .gallery img { max-width: 90px; }
+      .lead { font-size: 13px; }
+      .card { padding: 10px; }
+      .balloon { width: 48px; height: 60px; font-size:18px; }
+      footer { font-size: 12px; padding: 10px 4px; border-radius: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -78,23 +107,19 @@
     <header>
       <div class="badge">🎉</div>
       <div>
-        <h1>Feliz Aniversário, <span style="color:var(--accent)">Anna Clara</span>!</h1>
-        <p class="lead">Uma festa digital só pra você — forró, risadas, lembranças e surpresas.</p>
+        <h1> <span style="color:var(--accent)">Anna Clara</span></h1>
+        <p class="lead">Um presente digital cheio de carinho, azul como o céu.</p>
       </div>
     </header>
 
     <section class="hero">
       <div class="hero-left">
         <div class="title-anim">🎂 Feliz Aniversário, Anna Clara! 🎂</div>
-        <div class="subtitle">10/11 — Um presente virtual cheio de carinho.</div>
+        <div class="subtitle">10/11 — Um presente virtual feito com amor.</div>
         <div style="margin-top:8px">
           <button class="btn" id="open-all">Começar a festa 🎈</button>
-          <button class="btn" id="open-secret" style="margin-left:10px;background:linear-gradient(90deg,#FF9A33,#E6B85A)">Clique para ler algo da Ana 💌</button>
+          <button class="btn" id="open-secret" style="margin-left:10px;background:linear-gradient(90deg,#5dafff,#7fc8ff)">Clique para ler algo da Ana 💌</button>
         </div>
-      </div>
-      <div class="center" style="gap:10px">
-        <!-- main cover photo (user-provided) -->
-        <img id="cover" src="/mnt/data/Digitalizado_20251112-1421-03.jpg" alt="Anna Clara" style="width:170px;border-radius:12px;border:6px solid rgba(230,184,90,0.12);object-fit:cover;box-shadow:var(--shadow)">
       </div>
     </section>
 
@@ -102,17 +127,10 @@
       <main>
         <div class="card">
           <h3>Joguinhos & Diversão</h3>
-          <p class="muted">Clique em qualquer jogo para abrir e brincar. Tudo sem rosa — só festa e calor!</p>
-
           <div class="games">
-            <div class="game-tile" id="open-memory">
-              <strong>Jogo da Memória</strong>
-              <div class="muted">Use as fotos da galeria para combinar os pares.</div>
-            </div>
-
             <div class="game-tile" id="open-quiz">
               <strong>Quiz: Quanto você me conhece?</strong>
-              <div class="muted">Respondas rápidas — veja quantos acertos você faz!</div>
+              <div class="muted">Responda e veja quantos acertos faz!</div>
             </div>
 
             <div class="game-tile" id="open-beer">
@@ -122,215 +140,337 @@
 
             <div class="game-tile" id="open-hearts">
               <strong>Pegar Corações</strong>
-              <div class="muted">Clique nos corações que aparecem e marque pontos.</div>
+              <div class="muted">Clique nos corações que aparecem!</div>
             </div>
 
             <div class="game-tile" id="open-presents">
               <strong>Abrir Presentes</strong>
-              <div class="muted">Abra caixas com mensagens escondidas.</div>
+              <div class="muted">Abra caixas com mensagens escondidas 💙</div>
             </div>
 
-            <div class="game-tile" id="open-rhythm">
-              <strong>Mini-Ritmo (Forró)</strong>
-              <div class="muted">Aperte as teclas A S D F no ritmo.</div>
+            <!-- NOVO: Estouro de Balões -->
+            <div class="game-tile" id="open-balloons">
+              <strong>Estouro de Balões</strong>
+              <div class="muted">Clique nos balões que aparecem — quantos consegue estourar?</div>
             </div>
           </div>
 
-          <div id="game-area" style="margin-top:14px"></div>
+          <div id="game-area" style="margin-top:14px; position:relative; min-height:160px;"></div>
         </div>
 
         <div class="card" style="margin-top:12px">
-          <div class="moments-title"><h3>Nossos Momentos</h3><div class="muted" style="font-size:13px;margin-left:auto">Momentos que eu guardo com carinho</div></div>
+          <h3>Nossos Momentos</h3>
           <div class="gallery" id="gallery">
-            <!-- images from user -->
-            <img src="/mnt/data/Digitalizado_20251112-1417-01.jpg" alt="m1">
-            <img src="/mnt/data/Digitalizado_20251112-1417-02.jpg" alt="m2">
-            <img src="/mnt/data/Digitalizado_20251112-1417-03.jpg" alt="m3">
-            <img src="/mnt/data/Digitalizado_20251112-1421-03.jpg" alt="m4">
+            <img src="Digitalizado_20251112-1417-03.jpg" alt="m1">
+            <img src="img2.jpg" alt="m2">
+            <img src="img3.jpg" alt="m3">
+            <img src="img4.jpg" alt="m4">
           </div>
         </div>
-
       </main>
-
-      <aside>
-        <div class="card">
-          <h4>Favoritos</h4>
-          <p class="muted">Forró, cerveja, risadas e você.</p>
-          <div style="margin-top:10px;display:flex;gap:8px">
-            <div class="present center" id="present1">🎁</div>
-            <div class="present center" id="present2">🎁</div>
-            <div class="present center" id="present3">🎁</div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h4>Créditos</h4>
-          <p class="muted">Feito com carinho pra Anna Clara — personalize as imagens se quiser.</p>
-        </div>
-      </aside>
     </div>
 
-    <footer style="margin-top:18px;text-align:center;color:#8a7680">Feito com carinho — um presente digital cheio de lembranças. 🍻</footer>
+    <footer>Feito com carinho 💙 Um presente digital cheio de lembranças.</footer>
   </div>
 
-  <!-- Message modal -->
-  <div id="modal" class="modal" aria-hidden="true">
+  <div id="modal" class="modal">
     <div class="close-x" id="close-modal">✕</div>
-    <h2 style="margin-top:6px">Para Anna Clara — 💌</h2>
-    <div id="modal-body" style="margin-top:10px;line-height:1.5;font-size:16px;color:#40322b"></div>
+    <h2>Para Anna Clara — 💌</h2>
+    <div id="modal-body" style="margin-top:10px;line-height:1.5;font-size:16px;color:#333"></div>
   </div>
 
   <script>
-    /***** helpers: confetti + hearts *****/
+    /********** util: cleanup atual ao trocar de jogo **********/
+    let currentCleanup = () => {};
+
+    function clearCurrentGame(){
+      try { currentCleanup(); } catch(e){ /* ignore */ }
+      currentCleanup = () => {};
+      const gameArea = document.getElementById('game-area');
+      if(gameArea) gameArea.innerHTML = '';
+    }
+
+    /********** confetti **********/
     const confettiCanvas = document.querySelector('canvas.confetti');
-    confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight;
     const ctx = confettiCanvas.getContext('2d');
+    function resizeCanvas(){
+      confettiCanvas.width = innerWidth;
+      confettiCanvas.height = innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
     const pieces = [];
     function spawnConfetti(){
       for(let i=0;i<60;i++){
-        pieces.push({x:Math.random()*confettiCanvas.width,y:Math.random()*-confettiCanvas.height, r:Math.random()*6+4, dx:(Math.random()-0.5)*2, dy:Math.random()*2+1, color:['#FFB86B','#FF7A18','#E6B85A','#FFD27A'][Math.floor(Math.random()*4)]});
+        pieces.push({
+          x: Math.random()*innerWidth,
+          y: Math.random()*-innerHeight,
+          r: Math.random()*6+4,
+          dx: (Math.random()-0.5)*2,
+          dy: Math.random()*2+1,
+          color: ['#5dafff','#4a90e2','#6fb1fc','#bcdfff'][Math.floor(Math.random()*4)]
+        });
       }
     }
     function updateConfetti(){
       ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
       for(let p of pieces){
-        p.x += p.dx; p.y += p.dy; p.dy += 0.02;
-        ctx.fillStyle = p.color; ctx.beginPath(); ctx.ellipse(p.x,p.y,p.r,p.r/1.6,0,0,Math.PI*2); ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        p.dy += 0.02;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
       }
-      // remove offscreen
-      while(pieces.length>0 && pieces[0].y>confettiCanvas.height+50) pieces.shift();
       requestAnimationFrame(updateConfetti);
     }
-    spawnConfetti(); updateConfetti();
+    spawnConfetti();
+    updateConfetti();
+    document.getElementById('open-all').addEventListener('click', spawnConfetti);
 
-    /* Open all (start small animations) */
-    document.getElementById('open-all').addEventListener('click', ()=>{
-      spawnConfetti();
-      // small balloon effect
-      for(let i=0;i<6;i++){const el=document.createElement('div');el.className='balloon balloon-fly';el.textContent='🎈';el.style.position='fixed';el.style.left=(10+i*8)+'%';el.style.bottom='10px';el.style.fontSize='26px';document.body.appendChild(el);setTimeout(()=>el.remove(),4200)}
-    })
-
-    /* Modal (secret message) */
+    /********** modal typing **********/
     const modal = document.getElementById('modal');
     const modalBody = document.getElementById('modal-body');
     document.getElementById('open-secret').addEventListener('click', ()=>{
-      const message = `Anna Clara, desde o momento em que te conheci, tudo ficou mais leve e mais bonito.\n\nTe ver sorrir virou meu forró favorito — e eu guardo cada risada, cada olhar e cada surpresa que a gente vive.\n\nSei que seu aniversário foi dia 10/11, e mesmo que eu tenha chegado com esse presente um pouquinho depois, queria que soubesse que você é especial pra mim de um jeito que não cabe em palavras.\n\nFeliz aniversário, Anna Clara. Eu gosto muito de você — de um jeito sincero, leve e inteiro. 💛`;
-      modalBody.textContent='';
-      // typewriter effect
-      let i=0; function type(){
-        if(i<message.length){ modalBody.textContent += message[i]==='\\n' ? '\n' : message[i]; i++; setTimeout(type, message[i-1]===' ' ? 10 : 25);} }
-      modal.classList.add('show'); modalBody.style.whiteSpace='pre-wrap'; type();
-      // small heart burst
-      for(let k=0;k<12;k++){const h=document.createElement('div');h.textContent='❤️';h.style.position='fixed';h.style.left=(50+Math.random()*20-10)+'%';h.style.top=(50+Math.random()*20-10)+'%';h.style.fontSize=(10+Math.random()*24)+'px';h.style.transform='translate(-50%,-50%)';h.style.opacity='0.95';document.body.appendChild(h);setTimeout(()=>h.style.transition='all 900ms ease',10);setTimeout(()=>h.remove(),1200)}
-    })
-    document.getElementById('close-modal').addEventListener('click', ()=>{modal.classList.remove('show');modalBody.textContent='';})
+      const message = `Anna Clara, desde o momento em que te conheci, tudo ficou mais leve e bonito.\n\nTe ver sorrir virou porto seguro. Guardo cada risada, cada olhar e cada surpresa.\n\nFeliz aniversário, Anna Clara. Você é especial pra mim de um jeito que não cabe em palavras. 💙`;
+      modalBody.textContent = '';
+      let i = 0;
+      modal.classList.add('show');
+      (function type(){ if(i < message.length){ modalBody.textContent += message[i++]; setTimeout(type, 25); } })();
+    });
+    document.getElementById('close-modal').addEventListener('click', ()=> modal.classList.remove('show'));
 
-    /* GAMES: memory (uses gallery images), beer clicker, rhythm, hearts, presents, quiz */
+    /********** GAMES - shared game area **********/
     const gameArea = document.getElementById('game-area');
 
-    // MEMORY: use gallery images as cards (pairs)
-    document.getElementById('open-memory').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Jogo da Memória</h3><div class="muted">Clique nas cartas para achar o par. (Fotos: Nossos Momentos)</div><div id="mem-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px"></div><div style="margin-top:10px"><button id="reset-mem" class="btn">Reiniciar</button></div>';
-      gameArea.appendChild(card);
-      const grid=card.querySelector('#mem-grid');
-      const imgs = Array.from(document.querySelectorAll('#gallery img')).map(i=>i.src);
-      // create pairs from available images (clone to have 8 cards)
-      const pairs = imgs.concat(imgs).slice(0,8);
-      let arr = pairs.sort(()=>Math.random()-0.5);
-      let revealed = [];
-      arr.forEach(src=>{
-        const f=document.createElement('div');f.style.borderRadius='10px';f.style.height='80px';f.style.background='#fff';f.style.display='flex';f.style.alignItems='center';f.style.justifyContent='center';f.style.cursor='pointer';f.style.boxShadow='0 6px 18px rgba(0,0,0,0.06)';
-        f.dataset.src=src; f.textContent='?';
-        f.addEventListener('click', ()=>{
-          if(f.classList.contains('done')|| revealed.length===2) return;
-          f.style.backgroundImage=`url(${src})`; f.style.backgroundSize='cover'; f.textContent=''; revealed.push(f);
-          if(revealed.length===2){ setTimeout(()=>{ if(revealed[0].dataset.src===revealed[1].dataset.src){revealed.forEach(x=>{x.classList.add('done');x.style.opacity=0.6});} else {revealed.forEach(x=>{x.style.background='';x.textContent='?';});} revealed=[]; },800)}
-        });
-        grid.appendChild(f);
-      });
-      card.querySelector('#reset-mem').addEventListener('click', ()=>document.getElementById('open-memory').click());
-    });
-
-    // BEER CLICKER
+    // BEER
     document.getElementById('open-beer').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Beer Clicker</h3><p class="muted">Clique pra encher o copo antes do tempo acabar!</p><div style="display:flex;gap:12px;align-items:center;margin-top:12px"><div style="flex:1;background:linear-gradient(180deg,#FFEFB1,#FFD27A);height:140px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column"><div id="beer-level" style="font-weight:900;font-size:28px">0%</div><div style="font-size:12px;color:#6b5560">Encha o copo</div></div><div><button id="tap-beer" class="btn">TAP</button></div></div><div style="margin-top:10px">Tempo: <span id="time">12</span>s</div>';
-      gameArea.appendChild(card);
-      const levelEl = card.querySelector('#beer-level'); const timeEl = card.querySelector('#time'); const btn = card.querySelector('#tap-beer');
-      let level=0; let time=12; timeEl.textContent=time; const t = setInterval(()=>{time--; timeEl.textContent=time; if(time<=0){clearInterval(t); btn.disabled=true; alert('Fim! Você encheu '+level+'%')}} ,1000);
-      btn.addEventListener('click', ()=>{level = Math.min(100, level + Math.floor(Math.random()*12)+6); levelEl.textContent=level+'%';})
+      clearCurrentGame();
+      gameArea.innerHTML = `
+        <div class="card">
+          <h3>Beer Clicker</h3>
+          <p class="muted">Clique pra encher o copo antes do tempo acabar!</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+            <div style="flex:1;background:#d3e8ff;height:140px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div id="beer-level" style="font-weight:900;font-size:28px">0%</div>
+            </div>
+            <button id="tap-beer" class="btn">TAP</button>
+          </div>
+          <div style="margin-top:10px">Tempo: <span id="time">12</span>s</div>
+        </div>`;
+      const lvl = document.getElementById('beer-level');
+      let val = 0, time = 12;
+      const timer = setInterval(()=>{
+        time--;
+        const timeEl = document.getElementById('time'); if(timeEl) timeEl.textContent = time;
+        if(time <= 0){ clearInterval(timer); alert('Fim! Você encheu '+val+'%'); }
+      }, 1000);
+      document.getElementById('tap-beer').onclick = ()=> {
+        val = Math.min(100, val + Math.floor(Math.random()*12)+6);
+        lvl.textContent = val + '%';
+      };
+      // cleanup
+      currentCleanup = () => { clearInterval(timer); };
     });
 
-    // RHYTHM
-    document.getElementById('open-rhythm').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Mini-Ritmo (Forró)</h3><p class="muted">Aperte A S D F quando aparecerem. Pontos por acerto.</p><div id="beat-line" style="height:120px;border-radius:10px;background:linear-gradient(90deg,#fff,#FFF6EA);display:flex;align-items:flex-end;padding:10px;gap:8px;margin-top:10px"></div><div style="margin-top:10px">Pontuação: <span id="score">0</span></div>';
-      gameArea.appendChild(card);
-      const line = card.querySelector('#beat-line'); const scoreEl = card.querySelector('#score'); let score=0; const seq = []; const keys=['A','S','D','F']; for(let i=0;i<10;i++) seq.push(keys[Math.floor(Math.random()*keys.length)]);
-      let idx=0; function spawnKey(k){ const el=document.createElement('div');el.className='beat-key';el.textContent=k;el.style.transform='translateY(120px)';el.style.transition='transform 1s linear';line.appendChild(el);requestAnimationFrame(()=>{el.style.transform='translateY(0)'});setTimeout(()=>el.remove(),1100);} 
-      const interval = setInterval(()=>{ if(idx>=seq.length){clearInterval(interval);return} spawnKey(seq[idx]); idx++; },900)
-      window.addEventListener('keydown', handler)
-      function handler(ev){ const k=ev.key.toUpperCase(); if(seq[0] && k===seq[0]){score+=10; seq.shift(); scoreEl.textContent=score}} 
-      document.getElementById('open-memory').addEventListener('click', ()=>{clearInterval(interval); window.removeEventListener('keydown', handler)},{once:true})
-    });
-
-    // HEART CATCHER
+    // HEARTS
     document.getElementById('open-hearts').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Pegar Corações</h3><p class="muted">Clique nos corações que aparecem pela tela!</p><div id="heart-area" style="min-height:160px;position:relative"></div><div style="margin-top:8px">Pontos: <span id="heart-score">0</span></div>';
-      gameArea.appendChild(card);
-      const area = document.getElementById('heart-area'); const scoreEl = document.getElementById('heart-score'); let score=0; let running=true;
-      function spawnHeart(){ if(!running) return; const h=document.createElement('div'); h.textContent='❤️'; h.style.position='absolute'; h.style.left=Math.random()*80+'%'; h.style.top='100%'; h.style.fontSize=(18+Math.random()*28)+'px'; h.style.cursor='pointer'; area.appendChild(h); setTimeout(()=>h.style.transition='top 1.4s linear',10); h.style.top=(Math.random()*60)+'%'; h.addEventListener('click', ()=>{score++; scoreEl.textContent=score; h.remove()}); setTimeout(()=>{if(h.parentNode) h.remove()},1800); setTimeout(spawnHeart,400);} spawnHeart(); setTimeout(()=>running=false,12000);
+      clearCurrentGame();
+      gameArea.innerHTML = `<div class="card"><h3>Pegar Corações</h3><div id="heart-area" style="min-height:160px;position:relative"></div><div style="margin-top:8px">Pontos: <span id="heart-score">0</span></div></div>`;
+      const area = document.getElementById('heart-area');
+      let score = 0, run = true;
+      function spawn(){
+        if(!run) return;
+        const h = document.createElement('div');
+        h.textContent = '💙';
+        h.style.position = 'absolute';
+        h.style.left = Math.random()*80+'%';
+        h.style.top = '100%';
+        h.style.fontSize = (20+Math.random()*24)+'px';
+        h.style.cursor = 'pointer';
+        area.appendChild(h);
+        setTimeout(()=> h.style.transition = 'top 1.4s linear', 10);
+        h.style.top = (Math.random()*60)+'%';
+        h.onclick = ()=> { score++; const sEl = document.getElementById('heart-score'); if(sEl) sEl.textContent = score; h.remove(); };
+        setTimeout(()=> h.remove(), 1800);
+        setTimeout(spawn, 400);
+      }
+      spawn();
+      const stopTimeout = setTimeout(()=> run = false, 12000);
+      currentCleanup = () => { run = false; clearTimeout(stopTimeout); area.innerHTML=''; };
     });
 
     // PRESENTS
     document.getElementById('open-presents').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Abrir Presentes</h3><p class="muted">Clique nas caixas e revele mensagens escondidas.</p><div style="display:flex;gap:10px;margin-top:12px"><div class="present center" id="p1">🎁</div><div class="present center" id="p2">🎁</div><div class="present center" id="p3">🎁</div></div><div id="present-msg" style="margin-top:12px;font-weight:700"></div>';
-      gameArea.appendChild(card);
-      card.querySelector('#p1').addEventListener('click', ()=>document.getElementById('present-msg').textContent='Surpresa 1: Lembrança do nosso primeiro forró!');
-      card.querySelector('#p2').addEventListener('click', ()=>document.getElementById('present-msg').textContent='Surpresa 2: Uma promessa de dançar contigo sempre.');
-      card.querySelector('#p3').addEventListener('click', ()=>document.getElementById('present-msg').textContent='Surpresa 3: Muito carinho e abraços grátis.');
+      clearCurrentGame();
+      gameArea.innerHTML = `
+        <div class="card">
+          <h3>Abrir Presentes</h3>
+          <p class="muted">Clique nas caixas 💙</p>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;justify-content:center">
+            <div class="present" id="p1">🎁</div>
+            <div class="present" id="p2">🎁</div>
+            <div class="present" id="p3">🎁</div>
+          </div>
+          <div id="present-msg" style="margin-top:12px;font-weight:700;text-align:center"></div>
+        </div>`;
+      document.getElementById('p1').onclick = ()=> document.getElementById('present-msg').textContent = '1️⃣ Te adoro Anna ❤️';
+      document.getElementById('p2').onclick = ()=> document.getElementById('present-msg').textContent = '2️⃣ Que saudades';
+      document.getElementById('p3').onclick = ()=> document.getElementById('present-msg').textContent = '3️⃣ Pode contar cmg sempre 💙';
+      currentCleanup = () => {};
     });
 
     // QUIZ
     document.getElementById('open-quiz').addEventListener('click', ()=>{
-      gameArea.innerHTML='';
-      const card=document.createElement('div');card.className='card';
-      card.innerHTML='<h3>Quiz: Quanto você me conhece?</h3><div id="quiz-area" style="margin-top:10px"></div>';
-      gameArea.appendChild(card);
+      clearCurrentGame();
+      gameArea.innerHTML = `<div class="card"><h3>Quiz: Quanto você me conhece?</h3><div id="quiz-area"></div></div>`;
       const q = [
-        {q:'Qual é a comida que eu adoro?', a:['Feijoada','Pizza','Sushi','Churrasco'], correct:1},
-        {q:'Qual música descreve melhor nosso rolê?', a:['Forró do coração','Funk da alegria','Pop animado','Rock pra dançar'], correct:0},
-        {q:'Onde marcamos nosso primeiro encontro?', a:['Praça','Barzinho','Cinema','Parque'], correct:0}
+        { q: 'Qual é minha bebida favorita?', a: ['Cerveja','Suco','Água de coco','Refrigerante'], c: 0 },
+        { q: 'Qual cor eu mais gosto?', a: ['Vermelho','Azul','Amarelo','Rosa'], c: 1 },
+        { q: 'O que eu mais gosto de fazer?', a: ['Dançar forró','Dormir','Viajar','Comer'], c: 0 }
       ];
-      let idx=0,score=0;
-      const area=card.querySelector('#quiz-area');
-      function render(){ if(idx>=q.length){ area.innerHTML=`Fim! Você acertou ${score}/${q.length}`; return } const cur=q[idx]; area.innerHTML=`<div style="font-weight:700">${cur.q}</div><div style="margin-top:8px">${cur.a.map((opt,i)=>`<button class=\"btn\" data-i=\"${i}\" style=\"margin-right:8px;margin-top:6px\">${opt}</button>`).join('')}</div>`; area.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ const chosen=+b.dataset.i; if(chosen===cur.correct) score++; idx++; render(); })) }
+      let i = 0, s = 0;
+      const area = document.getElementById('quiz-area');
+      function render(){
+        area.innerHTML = '';
+        if(i >= q.length){
+          area.innerHTML = `<p><strong>Fim!</strong> Você acertou ${s}/${q.length}</p>`;
+          return;
+        }
+        const cur = q[i];
+        const questionEl = document.createElement('p');
+        questionEl.innerHTML = `<b>${cur.q}</b>`;
+        area.appendChild(questionEl);
+        cur.a.forEach((opt, idx) => {
+          const b = document.createElement('button');
+          b.className = 'btn';
+          b.style.margin = '6px 6px 0 0';
+          b.textContent = opt;
+          b.onclick = () => {
+            if(idx === cur.c) s++;
+            i++;
+            render();
+          };
+          area.appendChild(b);
+        });
+      }
       render();
+      currentCleanup = () => {};
     });
 
-    /* Presents in aside also open small notes */
-    document.getElementById('present1').addEventListener('click', ()=>{ alert('Abra e veja: Você é muito querida!') });
-    document.getElementById('present2').addEventListener('click', ()=>{ alert('Abra e veja: Tem um forró te esperando!') });
-    document.getElementById('present3').addEventListener('click', ()=>{ alert('Abra e veja: Beijos e abraços ❤️') });
+    /********** NOVO JOGO: ESTOURO DE BALÕES **********/
+    document.getElementById('open-balloons').addEventListener('click', ()=>{
+      clearCurrentGame();
+      // configurações do jogo
+      const DURATION = 12; // segundos
+      const MAX_BALLOONS = 6; // no máximo simultâneos
+      const SPAWN_INTERVAL = 700; // ms entre tentativas de spawn
+      const COLORS = ['#FF6B6B','#FF9F1C','#4ECDC4','#5DA2FF','#B49BFF'];
 
-    // small UX: clicking gallery image opens modal with larger view
-    document.querySelectorAll('#gallery img').forEach(img=>{
-      img.style.cursor='pointer'; img.addEventListener('click', ()=>{
-        modal.classList.add('show'); modalBody.innerHTML=`<div style=\"display:flex;gap:12px;align-items:center\"><img src=\"${img.src}\" style=\"width:160px;border-radius:10px\"><div><strong>Nossos Momentos</strong><p class=\"muted\">Foto que me faz sorrir</p></div></div>`;
-      })
-    })
+      // markup
+      gameArea.innerHTML = `
+        <div class="card" style="position:relative;overflow:hidden">
+          <h3>Estouro de Balões</h3>
+          <p class="muted">Toque/click nos balões para estourar. Tempo: <span id="b-time">${DURATION}</span>s — Pontos: <span id="b-score">0</span></p>
+          <div id="balloon-playground" style="position:relative;height:280px;margin-top:12px;background:linear-gradient(180deg,#f8fbff,#eef8ff);border-radius:10px;overflow:hidden"></div>
+        </div>`;
+      const playground = document.getElementById('balloon-playground');
+      const scoreEl = document.getElementById('b-score');
+      const timeEl = document.getElementById('b-time');
 
-    // make confetti responsive
-    window.addEventListener('resize', ()=>{confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight});
+      let score = 0;
+      let timeLeft = DURATION;
+      let spawnTimer = null;
+      let gameTimer = null;
+      let balloons = new Set();
 
+      function randomBetween(min, max){ return Math.random()*(max-min)+min; }
+
+      function spawnBalloon(){
+        // não ultrapassar máximo
+        if(balloons.size >= MAX_BALLOONS) return;
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const color = COLORS[Math.floor(Math.random()*COLORS.length)];
+        b.style.background = `linear-gradient(180deg, ${shade(color,10)}, ${color})`;
+        // posição horizontal aleatória dentro do playground
+        const left = randomBetween(6, 88);
+        b.style.left = left + '%';
+        // começar de baixo e animar para cima
+        const startTop = 100 + randomBetween(2,12); // percent (out of view)
+        const endTop = randomBetween(6, 60); // percent
+        b.style.top = startTop + '%';
+        // tamanho levemente variável
+        const scale = randomBetween(0.85, 1.15);
+        b.style.width = (56 * scale) + 'px';
+        b.style.height = (70 * scale) + 'px';
+        b.textContent = '🎈';
+        playground.appendChild(b);
+        balloons.add(b);
+
+        // anima subida com transition
+        requestAnimationFrame(()=> {
+          b.style.transition = `top ${randomBetween(2.6,4.2)}s linear, transform 0.2s`;
+          b.style.top = endTop + '%';
+        });
+
+        // remover se não clicado (quando completar animação)
+        const removeTimeout = setTimeout(()=> {
+          if(b.parentElement) b.remove();
+          balloons.delete(b);
+        }, 4800);
+
+        b.addEventListener('click', ()=> {
+          score++;
+          scoreEl.textContent = score;
+          // efeito pop (scale + fade)
+          b.style.transition = 'transform 0.15s ease, opacity 0.15s ease';
+          b.style.transform = 'scale(0.2)';
+          b.style.opacity = '0';
+          clearTimeout(removeTimeout);
+          setTimeout(()=> { b.remove(); balloons.delete(b); }, 160);
+        });
+      }
+
+      // util: escurece/clareia cor
+      function shade(hex, percent){
+        const c = hex.replace('#','');
+        const num = parseInt(c,16);
+        const r = Math.min(255, Math.max(0, (num >> 16) + Math.round(255 * percent/100)));
+        const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + Math.round(255 * percent/100)));
+        const b = Math.min(255, Math.max(0, (num & 0x0000FF) + Math.round(255 * percent/100)));
+        return '#' + ( (1<<24) + (r<<16) + (g<<8) + b ).toString(16).slice(1);
+      }
+
+      // timers
+      spawnTimer = setInterval(spawnBalloon, SPAWN_INTERVAL);
+      gameTimer = setInterval(()=>{
+        timeLeft--;
+        timeEl.textContent = timeLeft;
+        if(timeLeft <= 0){
+          clearInterval(spawnTimer);
+          clearInterval(gameTimer);
+          // limpa balões restantes
+          for(const b of Array.from(balloons)){ b.remove(); balloons.delete(b); }
+          // mostra resultado simples
+          setTimeout(()=> alert(`Tempo! Você estourou ${score} balões 🎉`), 150);
+        }
+      }, 1000);
+
+      // inicial spawn rápido
+      for(let i=0;i<3;i++) setTimeout(spawnBalloon, i*220);
+
+      // cleanup
+      currentCleanup = () => {
+        clearInterval(spawnTimer);
+        clearInterval(gameTimer);
+        for(const b of Array.from(balloons)){ b.remove(); balloons.delete(b); }
+      };
+    });
+
+    /********** fim dos scripts **********/
   </script>
 </body>
 </html>
